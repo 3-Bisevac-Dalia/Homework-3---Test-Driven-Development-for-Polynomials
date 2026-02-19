@@ -8,13 +8,12 @@ public class Polynomial
     private LinkedList<Term> terms;
 
     //Constructors
-
     public Polynomial() 
     {
         terms = new LinkedList<>();
     }
 
-    //Copy constructor (deep copy)
+    //Copy constructor
     public Polynomial(Polynomial other) 
     {
         terms = new LinkedList<>();
@@ -24,61 +23,44 @@ public class Polynomial
         }
     }
 
-    //Basic methods
-
+    //Get the number of terms
     public int getNumTerms() 
     {
         return terms.size();
     }
 
+    //Get a specific term
     public Term getTerm(int index) 
     {
         return terms.get(index);
     }
 
+    //Clear polynomial
     public void clear() 
     {
         terms.clear();
     }
 
-    //Add term
-
+    //Add a single term
     public void addTerm(Term newTerm) 
     {
-
-        if (newTerm.getCoefficient() == 0)
-            return;
-
-        //If the list is empty then just add
-        if (terms.isEmpty()) 
-        {
-            terms.add((Term)newTerm.clone());
-            return;
-        }
+        if (newTerm.getCoefficient() == 0) return;
+        if (terms.isEmpty()) { terms.add((Term)newTerm.clone()); return; }
 
         for (int i = 0; i < terms.size(); i++) 
         {
-
             Term current = terms.get(i);
 
-            //Combine the like terms
+            //Combine like terms
             if (current.getExponent() == newTerm.getExponent()) 
             {
-
                 int newCoeff = current.getCoefficient() + newTerm.getCoefficient();
-
-                if (newCoeff == 0) 
-                {
-                    terms.remove(i);
-                } 
-                else 
-                {
-                    current.setCoefficient(newCoeff);
-                }
+                if (newCoeff == 0) terms.remove(i);
+                else current.setCoefficient(newCoeff);
                 return;
             }
 
-            //Insert it in the descending exponent order
+            //Insert in the descending order
             if (newTerm.getExponent() > current.getExponent()) 
             {
                 terms.add(i, (Term)newTerm.clone());
@@ -86,12 +68,11 @@ public class Polynomial
             }
         }
 
-        //If it is not inserted yet, then add it at the end
+        //Add at the end if the largest exponent is smaller
         terms.add((Term)newTerm.clone());
     }
 
-    //Add the polynomial
-
+    //Add another polynomial
     public void add(Polynomial other) 
     {
         for (int i = 0; i < other.getNumTerms(); i++) 
@@ -100,36 +81,20 @@ public class Polynomial
         }
     }
 
-    //toString
-
     @Override
     public String toString() 
     {
-
-        if (terms.isEmpty())
-            return "0";
+        if (terms.isEmpty()) return "0";
 
         StringBuilder sb = new StringBuilder();
-
         for (int i = 0; i < terms.size(); i++) 
         {
-
             Term t = terms.get(i);
             String termString = t.toString();
-
-            if (i == 0) 
-            {
-                //Remove the leading and for first term
-                if (termString.startsWith("+"))
-                    termString = termString.substring(1);
-            }
-
+            if (i == 0 && termString.startsWith("+")) termString = termString.substring(1);
             sb.append(termString);
-
-            if (i < terms.size() - 1)
-                sb.append(" ");
+            if (i < terms.size() - 1) sb.append(" ");
         }
-
         return sb.toString();
     }
 }
